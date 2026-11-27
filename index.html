@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Noir — Modern Furniture</title>
+<style>
+  :root{
+    --bg:#0c0a09; --ink:#f4efe8; --muted:#b9ada0; --gold:#d8b27a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;
+      background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent)}
+  nav .logo{font-family:Georgia,serif;letter-spacing:.2em;text-transform:uppercase;font-size:1rem}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+  nav a{color:var(--ink);text-decoration:none;opacity:.85}
+  nav a:hover{opacity:1;color:var(--gold)}
+
+
+  /* ===== Hero ===== */
+  .hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#000;display:flex;align-items:flex-end}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 55%),linear-gradient(to bottom,rgba(0,0,0,.4),transparent 25%)}
+  .hero-content{position:relative;z-index:2;padding:0 5vw 12vh;max-width:760px}
+  .hero-content small{display:block;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;margin-bottom:16px}
+  .hero-content h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.4rem,6.5vw,5.2rem);line-height:1.05;margin-bottom:18px}
+  .hero-content p{color:var(--muted);font-size:1.1rem;line-height:1.6;margin-bottom:28px;max-width:520px}
+  .btn{display:inline-block;padding:14px 32px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem;transition:.25s}
+  .btn:hover{background:var(--gold);color:#000}
+  .btn.solid{background:var(--gold);color:#000;margin-right:12px}
+
+  /* ===== Scroll-driven video ===== */
+  .scrollvideo{position:relative;height:600vh}           /* scroll length = video length */
+  .sv-stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
+  .sv-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sv-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 25%)}
+  .layer{position:absolute;z-index:5;left:5vw;bottom:12vh;max-width:min(560px,88vw);opacity:0;transform:translateY(30px);
+         transition:opacity .6s ease,transform .6s ease}
+  .layer.on{opacity:1;transform:none}
+  .layer small{display:block;color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;margin-bottom:14px}
+  .layer h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,5vw,4rem);line-height:1.08;margin-bottom:14px}
+  .layer p{color:var(--muted);line-height:1.6;font-size:1.05rem}
+  .layer.right{left:auto;right:5vw;text-align:right}
+  .hint{position:absolute;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);transition:opacity .4s}
+  .progress{position:absolute;z-index:6;right:2.2vw;top:50%;transform:translateY(-50%);width:2px;height:120px;background:rgba(255,255,255,.2)}
+  .progress i{display:block;width:100%;height:0;background:var(--gold)}
+
+  /* ===== Rest of the site ===== */
+  section.block{padding:120px 5vw;max-width:1200px;margin:0 auto}
+  section.block h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}
+  section.block > p{color:var(--muted);margin-bottom:48px;max-width:560px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .card{background:#171310;border:1px solid #2a231d;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+  .card h3{font-family:Georgia,serif;font-weight:400;font-size:1.4rem;margin-bottom:6px}
+  .card span{color:var(--gold)}
+  footer{text-align:center;padding:60px 5vw;color:var(--muted);border-top:1px solid #231d18;font-size:.85rem}
+
+  /* Reduced motion / no-JS: just show a normal looping video */
+  @media (prefers-reduced-motion:reduce){ .scrollvideo{height:auto} .sv-stage{position:relative} .layer{opacity:1;transform:none;position:relative;bottom:auto;padding:20px 5vw} }
+  @media (max-width:700px){ nav ul{display:none} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Maison Noir</div>
+  <ul><li><a href="#collection">Collection</a></li><li><a href="#">Bedroom</a></li><li><a href="#">Living</a></li><li><a href="#">Contact</a></li></ul>
+</nav>
+
+<!-- ======= HERO ======= -->
+<header class="hero">
+  <video id="heroVideo" poster="assets/poster.jpg" muted loop autoplay playsinline preload="auto"></video>
+  <div class="hero-content">
+    <small>Maison Noir — Modern Furniture</small>
+    <h1>Luxury that<br>feels like home.</h1>
+    <p>Handcrafted beds, lounge pieces aur bedroom collections — modern design, premium finish.</p>
+    <a class="btn solid" href="#collection">Shop Collection</a><a class="btn" href="#scrollvideo">Explore the Room</a>
+  </div>
+</header>
+<!-- ======= END HERO ======= -->
+
+<!-- ======= SCROLL VIDEO SECTION (copy this block into your site) ======= -->
+<div class="scrollvideo" id="scrollvideo">
+  <div class="sv-stage">
+    <video id="sv" poster="assets/poster.jpg" muted playsinline preload="auto" tabindex="-1"></video>
+
+    <div class="layer" data-from="0" data-to="0.22">
+      <small>The Collection</small>
+      <h2>Step into a room<br>made for rest.</h2>
+      <p>Scroll karein — kamra aap ke saamne layer by layer khulta jaayega.</p>
+    </div>
+    <div class="layer right" data-from="0.25" data-to="0.5">
+      <small>Signature Bed</small>
+      <h2>Floating<br>comfort.</h2>
+      <p>Hand-finished frame, soft ambient glow aur premium fabric — ek bed jo kamre ka centre ban jaye.</p>
+    </div>
+    <div class="layer" data-from="0.52" data-to="0.76">
+      <small>Details</small>
+      <h2>Texture,<br>light, warmth.</h2>
+      <p>Natural wood, stone aur wool rug — har cheez ek dusre ke saath balance mein.</p>
+    </div>
+    <div class="layer right" data-from="0.78" data-to="1.01">
+      <small>Your Space</small>
+      <h2>Designed to<br>be lived in.</h2>
+      <p>Poora collection dekhne ke liye neeche scroll karein.</p>
+    </div>
+
+    <div class="hint" id="hint">Scroll</div>
+    <div class="progress"><i id="bar"></i></div>
+  </div>
+</div>
+<!-- ======= END SCROLL VIDEO SECTION ======= -->
+
+<section class="block" id="collection">
+  <h2>Shop the room</h2>
+  <p>Video mein nazar aane wale pieces — apni website ke products yahan lagayein.</p>
+  <div class="grid">
+    <div class="card"><h3>Halo Round Bed</h3><span>Rs. 285,000</span></div>
+    <div class="card"><h3>Walnut Nightstand</h3><span>Rs. 48,000</span></div>
+    <div class="card"><h3>Woven Wool Rug</h3><span>Rs. 62,000</span></div>
+    <div class="card"><h3>Lounge Armchair</h3><span>Rs. 74,000</span></div>
+  </div>
+</section>
+
+<footer>© 2026 Maison Noir. All rights reserved.</footer>
+
+<script>
+(function(){
+  const wrap = document.getElementById('scrollvideo');
+  const video = document.getElementById('sv');
+  const bar = document.getElementById('bar');
+  const hint = document.getElementById('hint');
+  const layers = [...wrap.querySelectorAll('.layer')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.loop = true; video.autoplay = true; video.play().catch(()=>{}); return;
+  }
+
+  let duration = 0, target = 0, current = 0, ready = false;
+
+  // Load the full file into memory so seeking is instant and smooth (no network stalls)
+  const src = video.canPlayType('video/mp4; codecs="avc1.42E01E"') ? 'assets/room-scroll.mp4' : 'assets/room-scroll.webm';
+  fetch(src)
+    .then(r => r.blob())
+    .then(b => { video.src = URL.createObjectURL(b); })
+    .catch(() => {})
+    .finally(() => { /* fall back to normal src if fetch fails */ });
+
+  video.addEventListener('loadedmetadata', () => { duration = video.duration; ready = true; video.pause(); update(); });
+  video.load();
+
+  function progress(){
+    const r = wrap.getBoundingClientRect();
+    const total = wrap.offsetHeight - innerHeight;
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  function update(){
+    target = progress();
+    bar.style.height = (target * 100) + '%';
+    hint.style.opacity = target > 0.03 ? 0 : 1;
+    layers.forEach(l => {
+      const f = +l.dataset.from, t = +l.dataset.to;
+      l.classList.toggle('on', target >= f && target <= t);
+    });
+  }
+
+  // Smoothly chase the scroll position (lerp) and seek the video
+  function tick(){
+    if (ready && duration) {
+      current += (target - current) * 0.12;
+      if (Math.abs(target - current) < 0.0004) current = target;
+      const t = current * (duration - 0.04);
+      if (Math.abs(video.currentTime - t) > 0.008) video.currentTime = t;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  update(); tick();
+})();
+</script>
+
+<script>
+(function(){
+  const v=document.getElementById('heroVideo');
+  const mp4=v.canPlayType('video/mp4; codecs="avc1.42E01E"');
+  v.src = mp4 ? 'assets/room-scroll.mp4' : 'assets/room-scroll.webm';
+  v.play().catch(()=>{});
+})();
+</script>
+</body>
+</html>
